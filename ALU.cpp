@@ -8,7 +8,7 @@ byte  ALU::AddIntegars( byte Num1 , byte Num2 )
     return Num1 + Num2 ;
 }
 
-float ALU::AddFloat( float Num1 , float Num2 )
+byte ALU::AddFloat( byte Num1 , byte Num2 )
 {
     return Num1 + Num2 ;
 }

@@ -11,7 +11,7 @@ class ALU
 public:
     byte AddIntegars ( byte Num1 , byte Num2 ) ;
 
-    float AddFloat ( float N1 , float Num2 ) ;
+    byte AddFloat ( byte N1 , byte Num2 ) ;
 
     byte Shift_Left (byte value,byte steps);
 
@@ -19,11 +19,6 @@ public:
 
     byte Rotate_Right (byte value,byte steps);
 };
-
-
-
-
-
 
 
 #endif //ASSIGNMENT_2_OOP_ALU_H
