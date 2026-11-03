@@ -2,18 +2,17 @@
 #define ASSIGNMENT_2____OOP____INSTRACTIONS_H
 #include <cstdint>
 
-using byte=uint8_t;
+using Byte = uint8_t ;
 
 
-class Instractions
+class ArithmaticInstractions
 {
 public :
-    byte RegS ;
-    byte RegT ;
+    Byte RegS ;
+    Byte RegT ;
     bool IsFloatingPoint ;
-//
-//     void Execute () {
-//     }
+
+
  };
 
 
