@@ -9,3 +9,8 @@
 * **Building the Memory | 1.0v | 10/30/2026**
   
   > Note: Don't forget to put the alert of address/value out of bounds either in the memory or another part in the program
+
+* **Fixing the std::byte conflict | 1.01v | 11/3/2026<br><br>**
+
+### Instructions Classes
+* **Buidling the Instruction Parent Class | 1.0v | 11/3/2026**
