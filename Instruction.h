@@ -1,6 +1,5 @@
 #ifndef MACHINE_LANGUAGE_SIMULATOR_CS213_INSTRUCTION_H
 #define MACHINE_LANGUAGE_SIMULATOR_CS213_INSTRUCTION_H
-#include "Memory.h"
 #include <cstdint>
 using Byte = uint8_t;
 

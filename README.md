@@ -6,15 +6,24 @@
 ## 🗃️ Log
 
 ### Memory
-* **Building the Memory | 1.0v | 10/30/2026**
-  
-  > Note: Don't forget to put the alert of address/value out of bounds either in the memory or another part in the program
+* **Changing datatypes to short to catch limit exceeding from 0 to 255 & adding alerts | v1.0.2 | 11/3/2026>**
 
-* **Fixing the std::byte conflict | 1.01v | 11/3/2026<br><br>**
+* **Fixing the std::byte conflict | v1.0.1 | 11/3/2026>**
+
+* **Building the Memory | v1.0.0 | 10/30/2026**
+> Note: Don't forget to put the alert of address/value out of bounds either in the memory or another part in the program
+
+**<br><br>**
 
 ### Instruction Parent Class
-* **Building the Instruction Parent Class | 1.0v | 11/3/2026**
-* **Setting the attribute access modifier to protected to be accessible by children | 1.01v | 11/3/2026** 
+* **Setting the attribute access modifier to protected to be accessible by children | 1.01v | 11/3/2026**
+
+* **Building the Instruction Parent Class | v1.0.0 | 11/3/2026**
+**<br><br>**
+
+### DataTransfer Instruction
+* **Starting the DataTransfer Class as a child of Instruction Class | v1.0.0 | 11/3/2026**
+  **<br><br>**
 
 ### CPU
-* **Adding setHalted( ) method & isHalted attribute | 1.0v | 11/3/2026**
+* **Adding setHalted( ) method & isHalted attribute | v1.0.0 | 11/3/2026**

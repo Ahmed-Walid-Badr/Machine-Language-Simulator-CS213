@@ -7,8 +7,8 @@ class Memory
 {
     Byte cells[256]={};
     public:
-    Byte read(Byte address) const;
-    void write(Byte address, Byte value);
+    Byte read(short address) const;
+    void write(short address, short value);
     void clear();
 };
 
