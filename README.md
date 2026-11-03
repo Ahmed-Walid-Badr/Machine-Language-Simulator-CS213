@@ -13,7 +13,8 @@
 * **Fixing the std::byte conflict | 1.01v | 11/3/2026<br><br>**
 
 ### Instruction Parent Class
-* **Building the Instruction Parent Class | 1.0v | 11/3/2026<br><br>**
+* **Building the Instruction Parent Class | 1.0v | 11/3/2026**
+* **Setting the attribute access modifier to protected to be accessible by children | 1.01v | 11/3/2026** 
 
 ### CPU
 * **Adding setHalted( ) method & isHalted attribute | 1.0v | 11/3/2026**

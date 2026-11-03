@@ -6,6 +6,7 @@ using Byte = uint8_t;
 
 class Instruction
 {
+    protected:
     Byte opcode;
     Byte regR;
     public:
