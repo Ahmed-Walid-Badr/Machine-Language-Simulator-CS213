@@ -1,8 +1,13 @@
-#ifndef ASSIGNMENT_2____OOP____CPU_H
-#define ASSIGNMENT_2____OOP____CPU_H
-#include <cstdint>
+#ifndef MACHINE_LANGUAGE_SIMULATOR_CS213_CPU_H
+#define MACHINE_LANGUAGE_SIMULATOR_CS213_CPU_H
 
-using Byte = uint8_t ;
-//
 
-#endif //ASSIGNMENT_2____OOP____CPU_H
+class CPU
+{
+    bool isHalted=false;
+    public:
+    void setHalted(bool halt);
+};
+
+
+#endif //MACHINE_LANGUAGE_SIMULATOR_CS213_CPU_H
