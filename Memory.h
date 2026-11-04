@@ -1,17 +1,14 @@
 #ifndef MACHINE_LANGUAGE_SIMULATOR_CS213_MEMORY_H
 #define MACHINE_LANGUAGE_SIMULATOR_CS213_MEMORY_H
 #include <cstdint>
-#include <algorithm>
-#include <iostream>
 using namespace std;
-using byte = uint8_t;
-
+using Byte = uint8_t;
 class Memory
 {
-    byte cells[256]={};
+    Byte cells[256]={};
     public:
-    byte read(byte address) const;
-    void write(byte address, byte value);
+    Byte read(short address) const;
+    void write(short address, short value);
     void clear();
 };
 

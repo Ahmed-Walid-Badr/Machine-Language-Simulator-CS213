@@ -1,3 +1,4 @@
-//
-// Created by Ahmed Walid on 10/30/2026.
-//
+#include "Instruction.h"
+#include "Memory.h"
+#include<iostream>
+#include<algorithm>
