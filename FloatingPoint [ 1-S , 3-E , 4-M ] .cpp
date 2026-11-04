@@ -16,6 +16,7 @@
 
 #include <iostream>
 #include <cstdint>
+#include <cmath>
 using namespace std ;
 
 using Byte = uint8_t ;
@@ -25,11 +26,25 @@ int main ()
      Byte A1 = 10 ;
     float Temp = 1 ;
 
-    if ( A1 >> 7 ) { Temp = -1 ; }
-    A1 = A1 << 1 ;
-    Temp *= A1 >> 5 ;
+    if ( A1 >> 7 )
+    {
+        Temp = -1 ;
+    }
 
-    // { 1 010 1010 }  --> { 0 1 0 1 0 1 0 0 } --> { 00000 010 }
+    Byte Exponent = ( A1 >> 4 ) & 0b00000111 ;
+    Byte Mantissa = ( A1 & 0b00001111 ) ;
+
+    Exponent -= 3 ;
+
+    Temp *= ( 1 + Mantissa / 16.0 ) ;
+
+    Temp *= pow( 2 , Exponent ) ;
+
+    cout << Temp ;
+
+
+
+
 
     return 0 ;
 }
