@@ -1,11 +1,1 @@
-# 📓 Dev Diary
 
-### 10/30/2026
-### Hey there!<br>I am Ahmed Walid, team lead & one of the Machine's developers & this is my dev diary. Here I put notes & organized history for patches regarding the parts I work on.
-
-## 🗃️ Log
-
-### Memory
-* **Building the Memory | 1.0v | 10/30/2026**
-  
-  > Note: Don't forget to put the alert of address/value out of bounds either in the memory or another part in the program
