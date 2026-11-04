@@ -4,7 +4,7 @@
 #include <cstdint>
 
 using Byte = uint8_t ;
-
+//
 
 class ArithmaticInstractions
 {
@@ -13,8 +13,6 @@ public :
     Byte RegT ;
     bool IsFloatingPoint ;
 
-    void Excute ( Machine & m )
-    override ;
  };
 
 

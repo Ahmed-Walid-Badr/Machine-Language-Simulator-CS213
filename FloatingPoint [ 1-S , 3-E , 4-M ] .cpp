@@ -12,7 +12,7 @@
          -> 3 For Exponent
          -> 4 For Mantissa
 
-                                           Made by Ahmed Walid and Ahmed Khaled */
+                                            Made by Ahmed Walid and Ahmed Khaled */
 
 #include <iostream>
 #include <cstdint>

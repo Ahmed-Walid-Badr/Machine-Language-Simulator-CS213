@@ -23,5 +23,5 @@ class UI
     string FormatHex16 ( TwoByte Val ) ;
 };
 
-
+//
 #endif //ASSIGNMENT_2____OOP____UI_H
