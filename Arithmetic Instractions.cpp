@@ -4,10 +4,10 @@
 using namespace std;
 
 
+void ArithmaticInstractions::Excute(Machine& m)
+{
 
-
-
-
+}
 
 
 
