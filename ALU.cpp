@@ -3,22 +3,20 @@ using namespace std;
 #include<cstdint>
 #include "ALU.h"
 
-
-Byte  ALU::AddIntegars( Byte Num1 , Byte Num2 )
+byte  ALU::AddIntegars( byte Num1 , byte Num2 )
 {
     return Num1 + Num2 ;
 }
 
-Byte ALU::AddFloat( Byte Num1 , Byte Num2 )
+float ALU::AddFloat( float Num1 , float Num2 )
 {
-
     return Num1 + Num2 ;
 }
 
 
 
 //this function is for shifting the value left
-Byte ALU::Shift_Left ( Byte value , Byte steps ){
+byte ALU::Shift_Left (byte value,byte steps){
 
     if(steps>=8) return 0; // if steps>8 , it means that the value became holes so we return 0
 
@@ -30,7 +28,7 @@ Byte ALU::Shift_Left ( Byte value , Byte steps ){
 
 
 // this function is for shifting the value right
-Byte ALU::Shift_Right (Byte value,Byte steps){
+byte ALU::Shift_Right (byte value,byte steps){
     if(steps>=8) return 0; //this as the idea of shifting left
 
     else  return value>>steps; // shifting value to the right
@@ -39,7 +37,7 @@ Byte ALU::Shift_Right (Byte value,Byte steps){
 
 
 //this function is for rotating the value right , it looks like the circular motion
-Byte ALU::Rotate_Right (Byte value , Byte steps){
+byte ALU::Rotate_Right (byte value,byte steps){
 
     steps=steps%8; // the modulo operation is very important operation , I recommend learing its idea
 

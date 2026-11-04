@@ -3,23 +3,27 @@
 #define ASSIGNMENT_2_OOP_ALU_H
 #include <cstdint>
 
-using Byte = uint8_t ;
-
+using byte=uint8_t;
 
 
 class ALU
 {
 public:
-    Byte AddIntegars ( Byte Num1 , Byte Num2 ) ;
+    byte AddIntegars ( byte Num1 , byte Num2 ) ;
 
-    Byte AddFloat ( Byte Num1 , Byte Num2 ) ;
+    float AddFloat ( float N1 , float Num2 ) ;
 
-    Byte Shift_Left ( Byte value , Byte steps ) ;
+    byte Shift_Left (byte value,byte steps);
 
-    Byte Shift_Right ( Byte value , Byte steps ) ;
+    byte Shift_Right (byte value,byte steps);
 
-    Byte Rotate_Right ( Byte value , Byte steps ) ;
+    byte Rotate_Right (byte value,byte steps);
 };
+
+
+
+
+
 
 
 #endif //ASSIGNMENT_2_OOP_ALU_H
