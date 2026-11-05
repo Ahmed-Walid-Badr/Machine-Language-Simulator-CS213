@@ -16,7 +16,7 @@
 **<br><br>**
 
 ### Instruction Parent Class
-* **Setting the attribute access modifier to protected to be accessible by children | 1.01v | 11/3/2026**
+* **Setting the attribute access modifier to protected to be accessible by children | v1.0.1 | 11/3/2026**
 
 * **Building the Instruction Parent Class | v1.0.0 | 11/3/2026**
 **<br><br>**
