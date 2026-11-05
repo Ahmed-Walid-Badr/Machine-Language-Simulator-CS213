@@ -2,6 +2,7 @@
 #define MACHINE_LANGUAGE_SIMULATOR_CS213_INSTRUCTION_H
 #include <cstdint>
 using Byte = uint8_t;
+using TwoByte = uint16_t ;
 
 class Instruction
 {
