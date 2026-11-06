@@ -14,10 +14,6 @@ public:
 
     Byte AddFloat ( Byte Num1 , Byte Num2 ) ;
 
-    Byte Shift_Left ( Byte value , Byte steps ) ;
-
-    Byte Shift_Right ( Byte value , Byte steps ) ;
-
     Byte Rotate_Right ( Byte value , Byte steps ) ;
 };
 
