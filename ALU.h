@@ -10,10 +10,11 @@ using Byte = uint8_t ;
 class ALU
 {
 public:
+    Byte AddFloat ( Byte Num1 , Byte Num2 );
     Byte AddIntegers ( Byte Num1 , Byte Num2 ) ;
-
-    Byte AddFloat ( Byte Num1 , Byte Num2 ) ;
-
+    Byte bitwiseAND(Byte v1, Byte v2);
+    Byte bitwiseOR(Byte v1, Byte v2);
+    Byte bitwiseXOR(Byte v1, Byte v2);
     Byte Rotate_Right ( Byte value , Byte steps ) ;
 };
 
