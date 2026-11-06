@@ -138,3 +138,14 @@ Byte ALU::Rotate_Right (Byte value , Byte steps){
     // after these two operations we implement bitwise OR operations on them so that we get the needed value
 
 }
+Byte ALU::bitwiseAND(Byte v1, Byte v2) {
+    return v1 & v2;
+}
+
+Byte ALU::bitwiseOR(Byte v1, Byte v2) {
+    return v1 | v2;
+}
+
+Byte ALU::bitwiseXOR(Byte v1, Byte v2) {
+    return v1 ^ v2;
+}
