@@ -1,33 +1,42 @@
-#include "CPU.h"
-#include "Memory.h"
 
-using TwoByte = uint16_t ;
+#include"CPU.hh"
 
-void CPU::Fetch( Memory & memory )
-{
-    // Byte High = memory.read ( pc ) ;
-    // Byte Low = memory.read ( pc + 1 ) ;
+CPU::ALU & getALU(){
+   return ALU;
+ }
 
-    // ir = ( high << 8 ) | Low ;
-    // pc += 2 ;
+
+CPU::void setHalted(bool state){
+    isHalted=state;
 }
 
-void CPU::setHalted ( bool halt )
-{
-    isHalted = halt;
-}
+CPU::bool step(Machine&machine){
+        if(isHalted){
+            return false ;
+        }
 
-Byte CPU::getRegister( int index )
-{
-    return Registers [ index ] ;
-}
+        Memory &memory=machine.getMemory();
 
-void CPU::setRegister ( int index , Byte Value )
-{
-    Registers [ index ] = Value ;
-}
+        Byte highbyte=memory.read(Pc);
+        Byte lowbyte=memory.read(Pc+1);
 
-TwoByte CPU::gerIR()
-{
-    ////// return ir ;
-}
+        ir=(highbyte<<8)|lowbyte;
+
+        Pc=Pc+2;
+
+        Instruction*inst=decode(ir);
+
+        if(inst==nullptr){
+            isHalted=false;
+            return false;
+        }
+
+
+        inst->execute(machine);
+
+        delete inst;
+
+
+
+        return !isHalted;
+    }
