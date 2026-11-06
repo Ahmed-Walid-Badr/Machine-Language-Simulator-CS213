@@ -18,7 +18,7 @@ class UI
     string FilePath () ;
     Byte StartAddress () ;
     void DisplayErrorMessage ( string msg ) ;
-    void WaitForEnter ( string Promot ) ;
+    void WaitForEnter ( string Prompt ) ;
     string FormatHex8 ( Byte Val ) ;
     string FormatHex16 ( TwoByte Val ) ;
 };
