@@ -124,36 +124,14 @@ Byte ALU::AddFloat( Byte Num1 , Byte Num2 ) // IEEE-754 Style NOT BROOKSHEAR STY
 
 
 
-//this function is for shifting the value left
-Byte ALU::Shift_Left ( Byte value , Byte steps )
-{
-
-    if(steps>=8) return 0; // if steps>8 , it means that the value became holes so we return 0
-
-    else  return value<<steps; // shifting the value to the left
-
-}
-
-
-
-
-// this function is for shifting the value right
-Byte ALU::Shift_Right (Byte value,Byte steps){
-    if(steps>=8) return 0; //this as the idea of shifting left
-
-    else  return value>>steps; // shifting value to the right
-}
-
-
-
 //this function is for rotating the value right , it looks like the circular motion
 Byte ALU::Rotate_Right (Byte value , Byte steps){
 
-    steps=steps%8; // the modulo operation is very important operation , I recommend learning its idea
+    steps = steps % 8; // The modulo here skips all complete 8 rotations as this returns the value to its original bit pattern
 
-    if(steps==0) return value;
+    if(steps == 0) return value;
 
-    else return (value>>steps) | (value<<(8-steps));
+    else return (value >> steps) | (value << (8-steps));
 
     //(value>>steps) ====== we here shift the value by these steps to the right
     // (value<<8-steps) ====== we here shift the remaining value to the left
