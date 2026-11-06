@@ -27,3 +27,6 @@
 
 ### CPU
 * **Adding setHalted( ) method & isHalted attribute | v1.0.0 | 11/3/2026**
+
+### ALU
+* **Adding addfloat( ) method | v1.0.0 | 11/6/2026**
