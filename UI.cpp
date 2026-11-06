@@ -15,7 +15,9 @@ int UI::DisplayMenu()
 
 void UI::DisplayMachineState(Machine& m)
 {
-       cout << "---|-------------------------------------------------------------------------------" << endl ;
+        cout << endl << "MEMORY : 256 CELLS " << endl << endl ;
+
+    cout << "---|-------------------------------------------------------------------------------" << endl ;
     cout << "   | 0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F  " << endl ;
     cout << "---|-------------------------------------------------------------------------------" << endl ;
     cout << " 0 | 00 | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 0A | 0B | 0C | 0D | 0E | 0F " << endl ;
@@ -50,4 +52,24 @@ void UI::DisplayMachineState(Machine& m)
     cout << "---|-------------------------------------------------------------------------------" << endl ;
     cout << " F | F0 | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | FA | FB | FC | FD | FE | FF " << endl ;
     cout << "---|-------------------------------------------------------------------------------" << endl ;
+
+
+    cout << endl << endl << endl ;
+
+    cout << "REGISTERS" << endl << endl ;
+
+    cout << " R0   R1   R2   R3   R4   R5   R6   R7   R8   R9   RA   RB   RC   RD   RE   RF " << endl ;
+    cout << " 00   00   00   00   00   00   00   00   00   00   00   00   00   00   00   00 " << endl ;
+
+    cout << endl << endl << endl ;
+
+    cout << "CPU" << endl << endl ;
+
+
+    cout << "Program Counter : " << endl << endl ;
+    cout << "Instruction Register : " << endl << endl ;
+    cout << "Is Halted : " << endl << endl ;
+
+
+
 }
