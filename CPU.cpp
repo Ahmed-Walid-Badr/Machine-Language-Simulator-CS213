@@ -41,6 +41,10 @@ bool CPU::step(Machine&machine){
     }
 
 #include "CPU.h"
+
+#include "Arithmetic Instructions.h"
+#include "DataTransfer.h"
+#include "Instruction.h"
 #include "Memory.h"
 
 using TwoByte = uint16_t ;
@@ -52,6 +56,66 @@ void CPU::Fetch( Memory & memory )
 
     // ir = ( high << 8 ) | Low ;
     // pc += 2 ;
+}
+
+Instruction* CPU::Decode (TwoByte HexInstruction)
+{
+    Byte opcode = HexInstruction >> 12;
+    switch ( opcode )
+    {
+        case 0x01:
+        case 0x02:
+        case 0x03:
+            {
+                Byte regR = (HexInstruction & 0x0F00) >> 8;
+                Byte AddressORValue = HexInstruction & 0x00FF;
+                return new DataTransfer(opcode, regR, 0, AddressORValue);
+            }
+
+        case 0x04:
+            {
+                if ((HexInstruction & 0x0F00) >> 8 != 0) throw invalid_argument("Invalid Operand");
+                Byte regR = (HexInstruction & 0x00F0) >> 4;
+                Byte regS = HexInstruction & 0x000F;
+                return new DataTransfer (opcode, regR, regS, 0);
+            }
+
+        case 0x05:
+        case 0x06:
+            {
+                Byte regR = (HexInstruction & 0x0F00) >> 8;
+                Byte regS = HexInstruction & 0x00F0;
+                Byte regT = HexInstruction & 0x000F;
+                bool IsFloat = false;
+                if (opcode == 0x06) IsFloat = true;
+                return new ArithmeticInstructions(opcode,regR,regS,regT,IsFloat);
+            }
+
+        case 0x07:
+        case 0x08:
+        case 0x09:
+            {
+
+            }
+
+        case 0x0A:
+            {
+
+            }
+
+        case 0x0B:
+            {
+
+            }
+
+        case 0x0C:
+            {
+
+            }
+
+        default:
+        throw invalid_argument("Invalid opcode");
+    }
 }
 
 void CPU::setHalted ( bool halt )
@@ -69,7 +133,7 @@ void CPU::setRegister ( int index , Byte Value )
     Registers [ index ] = Value ;
 }
 
-TwoByte CPU::gerIR()
+TwoByte CPU::getIR()
 {
-    ////// return ir ;
+    return IR ;
 }

@@ -7,7 +7,7 @@ class DataTransfer:public Instruction
     Byte regS;
     Byte Address_or_Value;
     public:
-    DataTransfer(short S,short A_V);
+    DataTransfer(Byte op, short R, short S, short A_V);
     void execute();
 };
 
