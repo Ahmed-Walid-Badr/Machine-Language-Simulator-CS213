@@ -22,10 +22,14 @@
   **<br><br>**
 
 ### DataTransfer Instruction
+* **Fixed the out_of_range condition for registers to 0 <= R <= 15 | v1.0.1 | 11/7/2026**
+
 * **Starting the DataTransfer Class as a child of Instruction Class | v1.0.0 | 11/3/2026**
   **<br><br>**
 
 ### CPU
+* **Adding CPU::Decode( ) functionality for opcodes 1 → 6 | v1.0.2 | 11/7/2026**
+
 * **Adding PC, IR, alu attributes & initializing the Registers with 0 | v1.0.1 | 11/7/2026**
 
 * **Adding setHalted( ) method & isHalted attribute | v1.0.0 | 11/3/2026**
