@@ -27,7 +27,7 @@ void CPU::setRegister ( int index , Byte Value )
     Registers [ index ] = Value ;
 }
 
-TwoByte CPU::gerIR()
+TwoByte CPU::getIR()
 {
-    ////// return ir ;
+    return IR ;
 }
