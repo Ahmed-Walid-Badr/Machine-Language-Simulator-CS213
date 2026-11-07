@@ -25,6 +25,7 @@ int UI::DisplayMenu()
     cin >> Choice
 
 
+
     ;}
 
 void UI::DisplayMachineState(Machine& m)
