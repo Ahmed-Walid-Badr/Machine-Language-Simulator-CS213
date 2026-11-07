@@ -28,7 +28,7 @@ class UI{
         void waitforenter(string prompt);
            
 
-        string formatHex8(Byte value);
+        string formatHex8(Byte value);//
          
 
 

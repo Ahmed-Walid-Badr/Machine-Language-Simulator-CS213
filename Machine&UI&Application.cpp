@@ -15,7 +15,7 @@ void Machine:: reset(){
     memory.clear();
 }
 
-CPU & Machine::getCPU(){
+CPU & Machine::getCPU(){ //
     return cpu;
 }
 
