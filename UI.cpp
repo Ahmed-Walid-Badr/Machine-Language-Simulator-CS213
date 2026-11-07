@@ -10,8 +10,22 @@ using namespace std;
 
 int UI::DisplayMenu()
 {
+    cout << endl << "        <--- Vole Machine Simulator ---> " << endl ;
+    cout << "Object Ooiented Programming Course CS 213" << endl << endl ;
+    cout << "Menu : " << endl ;
 
-}
+    cout << "1. Run Machine : " << endl ;
+    cout << "2. Stop : " << endl ;
+    cout << "3. Reset : " << endl ;
+    cout << "4. Exit : " << endl ;
+
+    cout << "Enter your Choice : " << endl ;
+
+    int Choice ;
+    cin >> Choice
+
+
+    ;}
 
 void UI::DisplayMachineState(Machine& m)
 {

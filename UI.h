@@ -14,7 +14,7 @@ class UI
 {
     public:
     int DisplayMenu () ;
-    /void DisplayMachineState ( Machine & m ) ;
+    void DisplayMachineState ( Machine & m ) ;
     string FilePath () ;
     Byte StartAddress () ;
     void DisplayErrorMessage ( string msg ) ;
