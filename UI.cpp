@@ -25,7 +25,7 @@ int UI::DisplayMenu()
     int Choice ;
     cin >> Choice;
     cout<<'\n';
-    if (Choice < 0 || Choice > 4) throw invalid_argument("Invalid Choice");
+    if (Choice < 0 || Choice > 9) throw invalid_argument("Invalid Choice");
     return Choice;
 }
 
@@ -100,6 +100,13 @@ Byte UI::promptStartAddress ()
     return address;
 }
 
+void UI::WaitForEnter(string prompt){
+    cout<<prompt;
+
+    cin.ignore(numeric_limits<streamsize>::max,'\n');//clear out any leftover characters in the input buffer
+
+    cin.get();//wait for the user to press enter
+}
 
 string UI::FormatHex8 ( Byte Val )
 {

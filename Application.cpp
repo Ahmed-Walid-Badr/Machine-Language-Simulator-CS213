@@ -40,7 +40,7 @@ void Application::runMenu()
                 }
             case 2:
                 {
-                    machine.step();
+                    handleExecution(true);
                     break;
                 }
             case 3:
@@ -177,4 +177,47 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
         }
     }
     return true;
+}
+
+void Application::handleExecution(bool StepByStep)
+{
+    if(machine.getCPU().Halted())
+    {
+                
+        //this function hasn't been made yet
+        ui.DisplayMachineState(machine);
+
+        return ;
+    }
+
+    if (!StepByStep)
+    {
+        cout<<"Running program to completion...\n";
+        machine.run();
+        ui.DisplayMachineState(machine);
+        cout<<"program finished executing.\n";
+    }
+
+    else
+    {
+                
+        cout<<"step by step mode...\n";
+                
+        bool isRunning=true;
+        int stepCount=1;
+
+        while(isRunning){
+
+            isRunning=machine.step();
+
+            ui.DisplayMachineState(machine);
+
+            if (isRunning) {
+                    ui.WaitForEnter("Press Enter to execute the next instruction...");
+            }
+            stepCount++;
+        }
+
+            cout << "\nProgram halted after " << stepCount - 1 << " steps.\n";
+    }
 }
