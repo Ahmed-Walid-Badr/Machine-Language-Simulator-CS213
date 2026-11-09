@@ -3,20 +3,19 @@
 #include <string>
 #include <iostream>
 #include "ALU.h"
-
+class Machine;
 using namespace  std ;
-
 using Byte = uint8_t ;
 using TwoByte = uint16_t ;
 
 
 class UI
 {
-    public:
+public:
     int DisplayMenu () ;
-    // void DisplayMachineState ( Machine & m ) ;
-    string FilePath () ;
-    Byte StartAddress () ;
+    void DisplayMachineState ( Machine& machine ) ;
+    string promptFilePath () ;
+    Byte promptStartAddress () ;
     void DisplayErrorMessage ( string msg ) ;
     void WaitForEnter ( string Prompt ) ;
     string FormatHex8 ( Byte Val ) ;
