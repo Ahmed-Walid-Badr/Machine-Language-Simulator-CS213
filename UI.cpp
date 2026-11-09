@@ -108,6 +108,11 @@ void UI::WaitForEnter(string prompt){
     cin.get();//wait for the user to press enter
 }
 
+void UI::DisplayErrorMessage ( string msg )
+{
+    throw out_of_range ( msg );
+}
+
 string UI::FormatHex8 ( Byte Val )
 {
     stringstream hexadecimal; // This allows reading, writing from & into the string + allows using hex which is used to indicate that writing will be as hexadecimal
