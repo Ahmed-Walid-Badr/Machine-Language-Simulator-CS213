@@ -178,3 +178,48 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
     }
     return true;
 }
+
+void Application::hadleExecution(bool stepbystep){
+    if(machine.getCPU().ishalted()){
+                
+        //this function hasn't been made yet
+        ui.displayErrorMessage("The machine has already halted. Please load a new program.");
+
+        return ;
+    }
+
+    if(!stepbystep){
+
+        cout<<"Running program to completion...\n"
+    }
+
+    machine.run();
+
+    ui.displayMachineState(machine);
+
+    cout<<"program finished executing.\n";
+
+
+
+    else{
+                
+        cout<<"step by step mode...\n";
+                
+        bool isRunning=true;
+        int stepCount=1;
+
+        while(isRunning){
+
+            isRunning=machine.step();
+
+            ui.displayMachineState(machine);
+
+            if (isRunning) {
+                    ui.waitForEnter("Press Enter to execute the next instruction...");
+            }
+            stepCount++;
+        }
+
+            cout << "\nProgram halted after " << stepCount - 1 << " steps.\n";
+    }
+}
