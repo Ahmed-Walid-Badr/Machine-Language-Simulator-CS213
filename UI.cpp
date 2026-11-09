@@ -25,7 +25,7 @@ int UI::DisplayMenu()
     int Choice ;
     cin >> Choice;
     cout<<'\n';
-    if (Choice < 0 || Choice > 4) throw invalid_argument("Invalid Choice");
+    if (Choice < 0 || Choice > 9) throw invalid_argument("Invalid Choice");
     return Choice;
 }
 
