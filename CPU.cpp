@@ -1,61 +1,36 @@
-#include"CPU.hh"
+#include "Machine.h"
+#include "CPU.h"
+#include "Memory.h"
+#include <stdexcept>
+#include "DataTransfer.h"
+#include "Arithmetic Instructions.h"
+#include "LogicInstruction.h"
+#include "JumpInstruction.h"
+#include "HaltInstruction.h"
+using TwoByte = uint16_t;
 
-ALU& CPU::getALU(){
-   return ALU;
- }
+bool CPU::step (Machine& machine){
 
- 
-void CPU::setHalted(bool state){
-    isHalted=state;
+    if(isHalted){
+        return false ;
+    }
+
+    Fetch (machine.getMemory());
+
+    Instruction* inst = Decode(IR);
+    inst ->execute(machine);
+    delete inst;
+
+    return !isHalted;
 }
 
-bool CPU::step(Machine&machine){
-        if(isHalted){
-            return false ;
-        }
-
-        Memory& memory=machine.getMemory();
-
-        Byte highbyte=memory.read(Pc);
-        Byte lowbyte=memory.read(Pc+1);
-
-        ir=(highbyte<<8)|lowbyte;
-
-        Pc=Pc+2;
-
-        Instruction* inst=decode(ir);
-
-        if(inst==nullptr){
-            isHalted=false;
-            return false;
-        }
-
-
-        inst->execute(machine);
-
-        delete inst;
-
-
-
-        return !isHalted;
-    }
-        
-#include "CPU.h"
-
-#include "Arithmetic Instructions.h"
-#include "DataTransfer.h"
-#include "Instruction.h"
-#include "Memory.h"
-
-using TwoByte = uint16_t ;
-
-void CPU::Fetch( Memory & memory )
+void CPU::Fetch ( Memory & memory )
 {
-    // Byte High = memory.read ( pc ) ;
-    // Byte Low = memory.read ( pc + 1 ) ;
+    TwoByte High = memory.read ( PC ) ;
+    TwoByte Low = memory.read ( PC + 1 ) ;
 
-    // ir = ( high << 8 ) | Low ;
-    // pc += 2 ;
+    IR = ( High << 8 ) | Low ;
+    PC = PC + 2 ;
 }
 
 Instruction* CPU::Decode (TwoByte HexInstruction)
@@ -95,22 +70,31 @@ Instruction* CPU::Decode (TwoByte HexInstruction)
         case 0x08:
         case 0x09:
             {
-
+                Byte regR = (HexInstruction & 0x0F00) >> 8;
+                Byte regS = HexInstruction & 0x00F0 >> 4;
+                Byte regT = HexInstruction & 0x000F;
+                return new LogicInstruction(opcode,regR,regS,regT,0);
             }
 
         case 0x0A:
             {
-
+                if ((HexInstruction & 0x00F0) != 0) throw invalid_argument("Invalid Operand");
+                Byte regR = (HexInstruction & 0x0F00) >> 8;
+                Byte value = HexInstruction & 0x000F;
+                return new LogicInstruction (opcode,regR,0,0,value);
             }
 
         case 0x0B:
             {
-
+                Byte regR = (HexInstruction & 0x0F00) >> 8;
+                Byte target = HexInstruction & 0x00FF;
+                return new JumpInstruction (opcode,regR,target);
             }
 
         case 0x0C:
             {
-
+                if ((HexInstruction & 0x0FFF) != 0) throw invalid_argument("Invalid Operand");
+                return new HaltInstruction(opcode,0);
             }
 
         default:
@@ -123,17 +107,45 @@ void CPU::setHalted ( bool halt )
     isHalted = halt;
 }
 
-Byte CPU::getRegister( int index )
+bool CPU::Halted()
+{
+    return isHalted;
+}
+
+ALU& CPU::getALU (){
+    return alu;
+}
+
+Byte CPU::getRegister ( Byte index )
 {
     return Registers [ index ] ;
 }
 
-void CPU::setRegister ( int index , Byte Value )
+void CPU::setRegister ( Byte index , long long Value )
 {
     Registers [ index ] = Value ;
 }
 
-TwoByte CPU::getIR()
+void CPU::setPC (Byte address)
+{
+    if (0 <= address && address <= 255) throw out_of_range("Address out of range");
+    PC = address;
+}
+
+Byte CPU::getPC ()
+{
+    return PC;
+}
+
+TwoByte CPU::getIR ()
 {
     return IR ;
+}
+
+void CPU::reset ()
+{
+    PC = 0;
+    IR = 0;
+    fill(Registers,Registers+15,0);
+    isHalted = false;
 }

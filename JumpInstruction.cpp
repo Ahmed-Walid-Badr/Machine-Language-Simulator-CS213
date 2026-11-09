@@ -1,8 +1,16 @@
 #include "JumpInstruction.h"
 #include <iostream>
+#include "Machine.h"
 using namespace std;
 
-void JumpInstruction::execute() {
+JumpInstruction::JumpInstruction(Byte op, Byte R, Byte address):Instruction(op,R)
+{
+    if (!(0 <= R && R <= 15)) throw std::out_of_range("Address out of range");
+    targetAddress = address;
+}
 
-    std::cout << "Jumped to address: " << (int)targetAddress << std::endl;
+void JumpInstruction::execute(Machine& machine)
+{
+    CPU& cpu = machine.getCPU();
+    if (cpu.getRegister(regR) == cpu.getRegister(0)) cpu.setPC(targetAddress);
 }

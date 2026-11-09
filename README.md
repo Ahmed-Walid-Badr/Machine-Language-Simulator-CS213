@@ -5,14 +5,38 @@
 
 ## 🗃️ Log
 
+### Machine
+* **v1.0.0 | 11/9/2026**
+  * **Adding Machine attributes "cpu" & "memory"**
+  * **Starting the Machine Class**
+  * **Adding class operations step( ), run( ), reset( ), getCPU( ), setMemory( )**
+  **<br><br>**
+
+### CPU
+* **v1.0.2 | 11/9/2026**
+  * **Finalizing Decode( ) by adding functionality for opcodes 7 → C**
+  * **Replacing the fetching process in step( ) with Fetch( ) method**
+  * **Adding prototypes & implementations for getPC( ), setPC( ), reset( ), getALU( ), Halted( ) "aka getHaltStatus( )"**
+
+* **Adding Decode( ) functionality for opcodes 1 → 6 & managing wrong opcodes in the "default:" case | v1.0.2 | 11/7/2026**
+
+* **v1.0.1 | 11/7/2026**
+  * **Adding PC, IR, alu attributes & initializing the Registers with 0**
+  * **Added Decode( ) method**
+
+* **Adding setHalted( ) method & isHalted attribute | v1.0.0 | 11/3/2026**
+  **<br><br>**
+
+### ALU
+* **Adding addFloat( ) method | v1.0.0 | 11/6/2026**
+  **<br><br>**
+
 ### Memory
 * **Changing datatypes to short to catch limit exceeding from 0 to 255 & adding alerts | v1.0.2 | 11/3/2026>**
 
-* **Fixing the std::byte conflict | v1.0.1 | 11/3/2026>**
+* **Fixing the std::byte conflict with "using byte = uint8_t" | v1.0.1 | 11/3/2026>**
 
 * **Building the Memory | v1.0.0 | 10/30/2026**
-> Note: Don't forget to put the alert of address/value out of bounds either in the memory or another part in the program
-
 **<br><br>**
 
 ### Instruction Parent Class
@@ -21,19 +45,38 @@
 * **Building the Instruction Parent Class | v1.0.0 | 11/3/2026**
   **<br><br>**
 
+### Logic Instruction
+* **Adding execute( ) & the parameterized constructor's implementations | v1.0.1 | 11/7/2026**
+**<br><br>**
+
+### Jump Instruction
+* **v1.0.1 | 11/9/2026**
+  * **Adding parameterized constructor & execute( ) implementation**
+  * **Restricting the header file to prototyping for methods & constructors**
+  * **Replacing CPU reference parameter in the constructor with "Machine& machine" in the execute( ) method**
+  **<br><br>**
+
+### Halt Instruction
+* **v1.0.1 | 11/9/2026**
+  * **Replacing "cpu.setHalted( )" with machine.cpu.setHalted( ) in execute( ) implementation**
+  * **Replacing CPU reference parameter in the constructor with "Machine& machine" in the execute( ) method**
+  **<br><br>**
+
 ### DataTransfer Instruction
+* **Adding the execute( ) implementation | v1.0.3 | 11/7/2026**
+
+* **Adding the parent class parameters to the parameterized constructor & implementing its logic | v1.0.2 | 11/7/2026**
+
 * **Fixed the out_of_range condition for registers to 0 <= R <= 15 | v1.0.1 | 11/7/2026**
 
 * **Starting the DataTransfer Class as a child of Instruction Class | v1.0.0 | 11/3/2026**
   **<br><br>**
 
-### CPU
-* **Adding CPU::Decode( ) functionality for opcodes 1 → 6 | v1.0.2 | 11/7/2026**
+### Arithmetic Instruction
+* **Adding execute( ) implementation | v1.0.2 | 11/9/2026**
 
-* **Adding PC, IR, alu attributes & initializing the Registers with 0 | v1.0.1 | 11/7/2026**
-
-* **Adding setHalted( ) method & isHalted attribute | v1.0.0 | 11/3/2026**
+* **v1.0.1 | 11/7/2026**
+  * **Polymorphic integration via applying inheritance from "Instruction & including other necessary header files"**
+  * **Adding a parameterized constructor prototype to initialize all class attributes when decoding in CPU::Decode( )**
+  * **Adding the parameterized constructor's implementation**
   **<br><br>**
-
-### ALU
-* **Adding addfloat( ) method | v1.0.0 | 11/6/2026**

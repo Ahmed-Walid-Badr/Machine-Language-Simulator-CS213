@@ -3,10 +3,8 @@
 #include "ALU.h"
 #include "Instruction.h"
 #include "Memory.h"
-#include "UI.h"
-
 using TwoByte = uint16_t ;
-
+class Machine;
 
 class CPU
 {
@@ -20,10 +18,16 @@ class CPU
     public:
     void Fetch ( Memory & memory ) ;
     Instruction* Decode (TwoByte HexInstruction) ;
-    void setHalted ( bool halt ) ;
-    Byte getRegister ( int index ) ;
-    void setRegister ( int index , Byte Value ) ;
+    bool step(Machine& machine);
+    void setHalted ( bool halt );
+    bool Halted();
+    ALU& getALU();
+    Byte getRegister ( Byte index ) ;
+    void setRegister ( Byte index , long long Value ) ;
+    void setPC (Byte address);
+    Byte getPC ();
     TwoByte getIR () ;
+    void reset();
 };
 
 

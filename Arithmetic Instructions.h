@@ -13,7 +13,7 @@ class ArithmeticInstructions:public Instruction
     bool IsFloatingPoint ;
     public:
     ArithmeticInstructions(Byte op, Byte R, Byte S, Byte T, bool IsFloat);
-    void execute();
+    void execute(Machine& machine);
 
 
  };
