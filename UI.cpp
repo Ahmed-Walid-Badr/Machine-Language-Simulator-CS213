@@ -14,9 +14,12 @@ int UI::DisplayMenu()
     << "1. Start Machine—RUN\n"
     << "2. Start Machine—STEP\n"
     << "3. Reset Machine\n"
-    << "4. Overwrite Registers\n"
-    << "5. Overwrite Memory\n"
-    << "6. Load program file\n"
+    << "4. Reset Memory Only\n"
+    << "5. Reset CPU Only\n"
+    << "6. Overwrite a Register\n"
+    << "7. Overwrite a Memory cell\n"
+    << "8. Display Machine State"
+    << "9. Load program file\n"
     << "0. Exit\n"
     << "Enter your Choice: ";
     int Choice ;
@@ -29,7 +32,7 @@ int UI::DisplayMenu()
 void UI::DisplayMachineState(Machine& machine)
 {
     CPU& cpu = machine.getCPU() ;
-    Memory& memory =machine.getMemory();
+    Memory& memory = machine.getMemory();
     cout << endl << "MEMORY : 256 CELLS " << endl << endl ;
 
     cout << "===|================================================================================|" << endl ;

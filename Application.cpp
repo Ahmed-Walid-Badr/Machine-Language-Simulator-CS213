@@ -1,4 +1,8 @@
 #include "Application.h"
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <cstring>
 
 void Application::start()
 {
@@ -31,26 +35,146 @@ void Application::runMenu()
         {
             case 1:
                 {
-
+                    machine.run();
                     break;
                 }
             case 2:
                 {
-
+                    machine.step();
                     break;
                 }
             case 3:
                 {
-
+                    machine.reset();
                     break;
                 }
             case 4:
                 {
-
+                    machine.getMemory().clear();
                     break;
                 }
-            default:;
+            case 5:
+                {
+                    machine.getCPU().reset();
+                    break;
+                }
+            case 6:
+                {
+                    cout<<"Enter register address in hexadecimal (e.g. 0A): ";
+                    string hexadecimal;
+                    cin>>hexadecimal;
+                    cout<<'\n';
+
+                    unsigned long address = stoul(hexadecimal,nullptr,16);
+                    if (address > 15) throw out_of_range("Address out of range");
+
+                    cout <<"Enter Value to store in hexadecimal: ";
+                    cin>>hexadecimal;
+                    cout<<'\n';
+
+                    unsigned long value = stoul(hexadecimal,nullptr,16);
+                    if (value > 255) throw invalid_argument("Value out of range");
+
+                    machine.getCPU().setRegister(address,value);
+                    break;
+                }
+            case 7:
+                {
+                    cout<<"Enter memory address in hexadecimal (e.g. B5)";
+                    string hexadecimal;
+                    cin>>hexadecimal;
+                    cout<<'\n';
+
+                    unsigned long address = stoul(hexadecimal,nullptr,16);
+                    if (address > 255) throw out_of_range("Address out of range");
+
+                    cout <<"Enter Value to store in hexadecimal: ";
+                    cin>>hexadecimal;
+                    cout<<'\n';
+
+                    unsigned long value = stoul(hexadecimal,nullptr,16);
+                    if (value > 255) throw invalid_argument("Value out of range");
+
+                    machine.getMemory().write(address,value);
+                    break;
+                }
+            case 8:
+                {
+                    ui.DisplayMachineState(machine);
+                    break;
+                }
+            case 9:
+                {
+                    loadProgramFromFilePath(ui.promptFilePath(),ui.promptStartAddress());
+                    break;
+                }
+            default: throw invalid_argument("Invalid choice");
         }
     }
+}
 
+bool Application::loadProgramFromFilePath(string path, Byte address)
+{
+    if (path.empty())
+    {
+        cout<<"Empty Path";
+        return false;
+    }
+    else
+    {
+        cout<<"Loading program from file "<<path<<"to address"<<static_cast<int>(address)<<"\n";
+    }
+
+
+    string line;
+    ifstream file;
+    file.open(path);
+    if (!file.is_open()) return false;
+    while (getline(file,line))
+    {
+        string hexadecimal;
+        string halfLine;
+        stringstream Line_ss;
+        Line_ss<<line;
+        getline(Line_ss,halfLine,';');
+
+        stringstream halfLine_ss(halfLine);
+        string token;
+        while (halfLine_ss>>token) hexadecimal.append(token);
+
+        if (hexadecimal.length() % 2 != 0) throw invalid_argument("Missing parts of the instruction");
+
+        for (char element : hexadecimal)
+        {
+            element = toupper(element);
+            if ( ('0' > element || element > '9') && ('A' > element || 'F' < element)) throw invalid_argument("Invalid Hexadecimal Value");
+        }
+
+        for (int i = 0; i < hexadecimal.length(); i++)
+        {
+            hexadecimal[i] = toupper(hexadecimal[i]);
+            Byte Digit = 0;
+            if ('0'<= hexadecimal[i] && hexadecimal[i] <= '9') Digit = hexadecimal[i] - '0';
+            else if ('A'<= hexadecimal[i] && hexadecimal[i] <= 'F') Digit = hexadecimal[i] - 'A' + 10;
+            if (i%2 == 0)
+            {
+                Digit <<= 4;
+                machine.getMemory().write(address, Digit);
+            }
+            else
+            {
+                Digit += machine.getMemory().read(address);
+                machine.getMemory().write(address, Digit);
+                if (address >= 255)
+                {
+                    cout<<"Memory Full\n";
+                    return true;
+                }
+                address++;
+
+
+            }
+        }
+    }
+    return true;
 }
