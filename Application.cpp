@@ -40,7 +40,7 @@ void Application::runMenu()
                 }
             case 2:
                 {
-                    hadleExecution(true);
+                    handleExecution(true);
                     break;
                 }
             case 3:
@@ -179,29 +179,27 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
     return true;
 }
 
-void Application::hadleExecution(bool stepbystep){
-    if(machine.getCPU().ishalted()){
+void Application::handleExecution(bool StepByStep)
+{
+    if(machine.getCPU().Halted())
+    {
                 
         //this function hasn't been made yet
-        ui.displayErrorMessage("The machine has already halted. Please load a new program.");
+        ui.DisplayMachineState(machine);
 
         return ;
     }
 
-    if(!stepbystep){
-
-        cout<<"Running program to completion...\n"
+    if (!StepByStep)
+    {
+        cout<<"Running program to completion...\n";
+        machine.run();
+        ui.DisplayMachineState(machine);
+        cout<<"program finished executing.\n";
     }
 
-    machine.run();
-
-    ui.displayMachineState(machine);
-
-    cout<<"program finished executing.\n";
-
-
-
-    else{
+    else
+    {
                 
         cout<<"step by step mode...\n";
                 
@@ -212,10 +210,10 @@ void Application::hadleExecution(bool stepbystep){
 
             isRunning=machine.step();
 
-            ui.displayMachineState(machine);
+            ui.DisplayMachineState(machine);
 
             if (isRunning) {
-                    ui.waitForEnter("Press Enter to execute the next instruction...");
+                    ui.WaitForEnter("Press Enter to execute the next instruction...");
             }
             stepCount++;
         }

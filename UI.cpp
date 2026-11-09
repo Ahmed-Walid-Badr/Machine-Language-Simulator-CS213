@@ -100,7 +100,7 @@ Byte UI::promptStartAddress ()
     return address;
 }
 
-void UI::waitforenter(string prompt){
+void UI::WaitForEnter(string prompt){
     cout<<prompt;
 
     cin.ignore(numeric_limits<streamsize>::max,'\n');//clear out any leftover characters in the input buffer
