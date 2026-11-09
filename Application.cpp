@@ -12,17 +12,13 @@ void Application::start()
     << "=========================================="
     << "\n\n"
     << "Welcome to the Machine Language Simulator!"
-    << "\n ***    PRESS ENTER TO CONTINUE    ***     \n "
     <<"\nInformation:\n "
     <<"* CPU does 12 Instruction with op-code with the operand appended\n"
     <<"* The main memory (RAM) consists of 256 cells indexed from 00 to FF storing up to 1 byte—unsigned (0 - 255)"
     <<"* Register system consists of 16 registers indexed from 0 to F each storing up to 1 byte—unsigned (0 - 255)"
     <<"* Overflow in integer addition results in ignoring the overflowed bits, but results in an error for adding floats"
     <<"* The floating point system here follows IEEE 754 style\n";
-    string start;
-    cin >> start;
-    if (!start.empty()) runMenu();
-
+    runMenu();
 }
 
 
@@ -105,7 +101,9 @@ void Application::runMenu()
                 }
             case 9:
                 {
-                    loadProgramFromFilePath(ui.promptFilePath(),ui.promptStartAddress());
+                    string path = ui.promptFilePath();
+                    Byte address = ui.promptStartAddress();
+                    loadProgramFromFilePath(path , address);
                     break;
                 }
             default: throw invalid_argument("Invalid choice");
