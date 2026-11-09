@@ -100,6 +100,13 @@ Byte UI::promptStartAddress ()
     return address;
 }
 
+void UI::waitforenter(string prompt){
+    cout<<prompt;
+
+    cin.ignore(numeric_limits<streamsize>::max,'\n');//clear out any leftover characters in the input buffer
+
+    cin.get();//wait for the user to press enter
+}
 
 string UI::FormatHex8 ( Byte Val )
 {
