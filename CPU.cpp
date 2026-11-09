@@ -30,7 +30,7 @@ void CPU::Fetch ( Memory & memory )
     TwoByte Low = memory.read ( PC + 1 ) ;
 
     IR = ( High << 8 ) | Low ;
-    PC = PC + 2 ;
+    PC = min(PC + 2, 255) ;
 }
 
 Instruction* CPU::Decode (TwoByte HexInstruction)

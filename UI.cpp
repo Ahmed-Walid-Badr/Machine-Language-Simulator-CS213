@@ -1,90 +1,114 @@
 #include <bits/stdc++.h>
 #include "UI.h"
-#include "CPU.h"
-#include "ALU.h"
-#include<cstdint>
-#include <float.h>
-
+#include "Machine.h"
 using namespace std;
 
 
 int UI::DisplayMenu()
 {
-    cout << endl << "        <--- Vole Machine Simulator ---> " << endl ;
-    cout << "Object Ooiented Programming Course CS 213" << endl << endl ;
-    cout << "Menu : " << endl ;
+    cout
+    <<"======================\n"
+    <<"        Menu          \n"
+    <<"======================\n"
 
-    cout << "1. Run Machine : " << endl ;
-    cout << "2. Stop : " << endl ;
-    cout << "3. Reset : " << endl ;
-    cout << "4. Exit : " << endl ;
-
-    cout << "Enter your Choice : " << endl ;
-
+    << "1. Start Machine—RUN\n"
+    << "2. Start Machine—STEP\n"
+    << "3. Reset Machine\n"
+    << "4. Overwrite Registers\n"
+    << "5. Overwrite Memory\n"
+    << "6. Load program file\n"
+    << "0. Exit\n"
+    << "Enter your Choice: ";
     int Choice ;
-    cin >> Choice
+    cin >> Choice;
+    cout<<'\n';
+    if (Choice < 0 || Choice > 4) throw invalid_argument("Invalid Choice");
+    return Choice;
+}
 
-
-
-    ;}
-
-void UI::DisplayMachineState(Machine& m)
+void UI::DisplayMachineState(Machine& machine)
 {
-        cout << endl << "MEMORY : 256 CELLS " << endl << endl ;
+    CPU& cpu = machine.getCPU() ;
+    Memory& memory =machine.getMemory();
+    cout << endl << "MEMORY : 256 CELLS " << endl << endl ;
 
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << "   | 0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F  " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 0 | 00 | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 0A | 0B | 0C | 0D | 0E | 0F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 1 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 1A | 1B | 1C | 1D | 1E | 1F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 2 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 2A | 2B | 2C | 2D | 2E | 2F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 3 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 3A | 3B | 3C | 3D | 3E | 3F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 4 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 4A | 4B | 4C | 4D | 4E | 4F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 5 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 5A | 5B | 5C | 5D | 5E | 5F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 6 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 6A | 6B | 6C | 6D | 6E | 6F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 7 | 70 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 | 7A | 7B | 7C | 7D | 7E | 7F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 8 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 8A | 8B | 8C | 8D | 8E | 8F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " 9 | 90 | 91 | 92 | 93 | 94 | 95 | 96 | 97 | 98 | 99 | 9A | 9B | 9C | 9D | 9E | 9F " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " A | A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | A9 | AA | AB | AC | AD | AE | AF " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " B | B0 | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 | BA | BB | BC | BD | BE | BF " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " C | C0 | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | CA | CB | CC | CD | CE | CF " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " D | D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | DA | DB | DC | DD | DE | DF " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " E | E0 | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | EA | EB | EC | ED | EE | EF " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
-    cout << " F | F0 | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | FA | FB | FC | FD | FE | FF " << endl ;
-    cout << "---|-------------------------------------------------------------------------------" << endl ;
+    cout << "===|================================================================================|" << endl ;
+    cout << "X/Y|  0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F  |" << endl ;
+    cout << "===|================================================================================|" << endl ;
+    for (int i = 0 ; i <= 240 ; i+=16)
+    {
+        char address = i/16; // Each 16 is a row
+        if (i/16 < 10) address += + 48; // This gets i/16 to be represented in ASCII with the same symbol as numbers (e.g. 1 --> '1')
+        else address += 55; // To make it A, B, C as A is 65 & i/16 being >=10 leaves 55 to reach A
+        cout << address << "|";
+
+        for (int k = 0 ; k <= 15 ; k++) cout<<"  "<<FormatHex8(memory.read(i+k))<<"  ";
+        cout << "|" << '\n' ;
+    }
+    cout << "===|================================================================================" << '\n';
+    cout << "\n\n\n";
 
 
-    cout << endl << endl << endl ;
-
-    cout << "REGISTERS" << endl << endl ;
-
-    cout << " R0   R1   R2   R3   R4   R5   R6   R7   R8   R9   RA   RB   RC   RD   RE   RF " << endl ;
-    cout << " 00   00   00   00   00   00   00   00   00   00   00   00   00   00   00   00 " << endl ;
-
-    cout << endl << endl << endl ;
-
-    cout << "CPU" << endl << endl ;
+    cout << "REGISTERS: 16 CELLS\n\n";
+    cout << "===============================================================================" << '\n' ;
+    cout << " R0   R1   R2   R3   R4   R5   R6   R7   R8   R9   RA   RB   RC   RD   RE   RF " << '\n' ;
+    cout << "===============================================================================" << '\n' ;
+    for (int i = 0 ; i <= 15 ; i++) cout <<" "<<FormatHex8(cpu.getRegister(i))<<"  ";
+    cout <<"\n"
+         << "==============================================================================="
+         <<"\n\n\n\n" ;
 
 
-    cout << "Program Counter : " << endl << endl ;
-    cout << "Instruction Register : " << endl << endl ;
-    cout << "Is Halted : " << endl << endl ;
+    cout << "CPU\n\n";
 
-
+    cout << "Program Counter : "<< FormatHex8(cpu.getPC()) << endl ;
+    cout << "Instruction Register : "<< FormatHex16(cpu.getIR()) << endl ;
+    cout << "Is Halted : "<< cpu.Halted() << endl ;
 
 }
+
+string UI::promptFilePath ()
+{
+    cout<<"Enter program file path: ";
+    string filepath;
+    cin>>filepath;
+    cout<<'\n';
+    fstream file;
+    file.open(filepath);
+    if (!file.is_open()) throw invalid_argument("Unable to open file or wrong file path");
+    return filepath;
+}
+
+Byte UI::promptStartAddress ()
+{
+    cout<<"Enter an even starting hexadecimal address in memory: \n";
+    string prompt;
+    cin>>prompt;
+
+    for (char element : prompt)
+    {
+        element = toupper(element);
+        if ( ('0' > element || element > '9') && ('A' > element || 'F' < element)) throw invalid_argument("Invalid starting hexadecimal address");
+    }
+
+    unsigned long address = stoul(prompt,0,16);
+    if (address>255) throw out_of_range("Invalid starting hexadecimal address");
+    if (address % 2 != 0) throw invalid_argument("Invalid starting hexadecimal address");
+    return address;
+}
+
+
+string UI::FormatHex8 ( Byte Val )
+{
+    stringstream hexadecimal; // This allows reading, writing from & into the string + allows using hex which is used to indicate that writing will be as hexadecimal
+    hexadecimal << hex << static_cast<int>(Val); // Since "Byte Val" is "uint8_t Val" which is "unsigned char Val" casting is needed to convert Val to its numerical value before writing
+    return hexadecimal.str();
+}
+
+string UI::FormatHex16 ( TwoByte Val )
+{
+    stringstream hexadecimal;
+    hexadecimal << hex << static_cast<int>(Val);
+    return hexadecimal.str();
+}
+
