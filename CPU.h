@@ -1,23 +1,33 @@
 #ifndef MACHINE_LANGUAGE_SIMULATOR_CS213_CPU_H
 #define MACHINE_LANGUAGE_SIMULATOR_CS213_CPU_H
 #include "ALU.h"
+#include "Instruction.h"
 #include "Memory.h"
-#include "UI.h"
-
 using TwoByte = uint16_t ;
-
+class Machine;
 
 class CPU
 {
-    Byte Registers [ 16 ] ;
+    Byte PC = 0;
+    TwoByte IR = 0;
+    Byte Registers[ 16 ] = {} ;
     bool isHalted = false ;
+    ALU alu;
+
 
     public:
     void Fetch ( Memory & memory ) ;
-    void setHalted ( bool halt ) ;
-    Byte getRegister ( int index ) ;
-    void setRegister ( int index , Byte Value ) ;
-    TwoByte gerIR () ;
+    Instruction* Decode (TwoByte HexInstruction) ;
+    bool step(Machine& machine);
+    void setHalted ( bool halt );
+    bool Halted();
+    ALU& getALU();
+    Byte getRegister ( Byte index ) ;
+    void setRegister ( Byte index , long long Value ) ;
+    void setPC (Byte address);
+    Byte getPC ();
+    TwoByte getIR () ;
+    void reset();
 };
 
 

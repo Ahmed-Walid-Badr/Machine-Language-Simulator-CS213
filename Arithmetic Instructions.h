@@ -1,22 +1,22 @@
-#ifndef ASSIGNMENT_2____OOP____INSTRACTIONS_H
-#define ASSIGNMENT_2____OOP____INSTRACTIONS_H
-#include
+#ifndef ASSIGNMENT_2____OOP____INSTRUCTIONS_H
+#define ASSIGNMENT_2____OOP____INSTRUCTIONS_H
 #include <cstdint>
+#include "Instruction.h"
 
 using Byte = uint8_t ;
 
 
-class ArithmaticInstractions
+class ArithmeticInstructions:public Instruction
 {
-public :
-    Byte RegS ;
-    Byte RegT ;
+    Byte regS ;
+    Byte regT ;
     bool IsFloatingPoint ;
-    //
-    // void Execute ( Machine & m )
-    // override ;
-    //
+    public:
+    ArithmeticInstructions(Byte op, Byte R, Byte S, Byte T, bool IsFloat);
+    void execute(Machine& machine);
+
+
  };
 
 
-#endif //ASSIGNMENT_2____OOP____INSTRACTIONS_H
+#endif //ASSIGNMENT_2____OOP____INSTRUCTIONS_H
