@@ -40,7 +40,7 @@ void Application::runMenu()
                 }
             case 2:
                 {
-                    machine.step();
+                    hadleExecution(true);
                     break;
                 }
             case 3:
