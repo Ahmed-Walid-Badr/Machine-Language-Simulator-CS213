@@ -16,6 +16,7 @@ public:
     void DisplayMachineState ( Machine& machine ) ;
     string promptFilePath () ;
     Byte promptStartAddress () ;
+    void DisplayErrorMessage ( string msg ) ;
     void WaitForEnter ( string Prompt ) ;
     string FormatHex8 ( Byte Val ) ;
     string FormatHex16 ( TwoByte Val ) ;
