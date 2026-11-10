@@ -7,16 +7,16 @@
 void Application::start()
 {
     cout
-    << "=========================================="
-    << "        Machine Language Simulator        "
-    << "=========================================="
+    << "==========================================\n"
+    << "        Machine Language Simulator        \n"
+    << "==========================================\n"
     << "\n\n"
     << "Welcome to the Machine Language Simulator!"
-    <<"\nInformation:\n "
+    <<"\nInformation:\n"
     <<"* CPU does 12 Instruction with op-code with the operand appended\n"
-    <<"* The main memory (RAM) consists of 256 cells indexed from 00 to FF storing up to 1 byte—unsigned (0 - 255)"
-    <<"* Register system consists of 16 registers indexed from 0 to F each storing up to 1 byte—unsigned (0 - 255)"
-    <<"* Overflow in integer addition results in ignoring the overflowed bits, but results in an error for adding floats"
+    <<"* The main memory (RAM) consists of 256 cells indexed from 00 to FF storing up to 1 byte—unsigned (0 - 255)\n"
+    <<"* Register system consists of 16 registers indexed from 0 to F each storing up to 1 byte—unsigned (0 - 255)\n"
+    <<"* Overflow in integer addition results in ignoring the overflowed bits, but results in an error for adding floats\n"
     <<"* The floating point system here follows IEEE 754 style\n";
     runMenu();
 }
@@ -120,9 +120,9 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
     }
     else
     {
-        cout<<"Loading program from file "<<path<<"to address"<<static_cast<int>(address)<<"\n";
+        cout<<"Loading program from file '"<<path<<"' to address '"<<ui.FormatHex8(address)<<"'\n";
     }
-
+    Byte start_address = address;
 
     string line;
     ifstream file;
@@ -145,7 +145,7 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
         for (char element : hexadecimal)
         {
             element = toupper(element);
-            if ( ('0' > element || element > '9') && ('A' > element || 'F' < element)) throw invalid_argument("Invalid Hexadecimal Value");
+            if ( ('0' > element || element > '9') && ('A' > element || 'F' < element)) throw invalid_argument("Invalid");
         }
 
         for (int i = 0; i < hexadecimal.length(); i++)
@@ -174,6 +174,7 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
             }
         }
     }
+    machine.getCPU().setPC(start_address);
     return true;
 }
 

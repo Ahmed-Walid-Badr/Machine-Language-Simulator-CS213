@@ -33,11 +33,12 @@ void LogicInstruction::execute(Machine& machine)
                 CPU& cpu = machine.getCPU();
                 Byte result = cpu.getALU().bitwiseXOR(cpu.getRegister(regS), cpu.getRegister(regT));
                 cpu.setRegister(regR, result);
+                break;
             }
         case 0x0A:
             {
                 CPU& cpu = machine.getCPU();
-                
+                break;
             }
         default:;
     }

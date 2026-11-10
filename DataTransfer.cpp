@@ -39,7 +39,6 @@ void DataTransfer::execute(Machine& machine)
             {
                 CPU& cpu = machine.getCPU();
                 Byte temp = cpu.getRegister(regR);
-                cpu.setRegister(regR, regS);
                 cpu.setRegister(regS, temp);
                 break;
             }

@@ -35,22 +35,22 @@ void UI::DisplayMachineState(Machine& machine)
     Memory& memory = machine.getMemory();
     cout << endl << "MEMORY : 256 CELLS " << endl << endl ;
 
-    cout << "===|===============================================================================================|" << endl ;
-    cout << "X/Y| 0     1     2     3     4     5     6     7     8     9     A     B     C     D     E     F   |" << endl ;
-    cout << "===|===============================================================================================|" << endl ;
+    cout << "===|================================================================================================|" << endl ;
+    cout << "X/Y|  0     1     2     3     4     5     6     7     8     9     A     B     C     D     E     F   |" << endl ;
+    cout << "===|================================================================================================|" << endl ;
     for (int i = 0 ; i <= 240 ; i+=16)
     {
         char address = i/16; // Each 16 is a row
         if (i/16 < 10) address += + 48; // This gets i/16 to be represented in ASCII with the same symbol as numbers (e.g. 1 --> '1')
         else address += 55; // To make it A, B, C as A is 65 & i/16 being >=10 leaves 55 to reach A
-        cout << address << "|";
+        cout << address << "  |";
 
         for (int k = 0 ; k <= 15 ; k++) cout<<"  "<<FormatHex8(memory.read(i+k))<<"  ";
         cout << "|" << '\n' ;
     }
-    cout << "===|===============================================================================================|" << '\n';
+    cout << "===|================================================================================================|" << '\n';
+    cout << "Screen: "<< memory.read(255) << endl ;
     cout << "\n\n\n";
-
 
     cout << "REGISTERS: 16 CELLS\n\n";
     cout << "===============================================================================" << '\n' ;

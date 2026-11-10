@@ -59,7 +59,7 @@ Instruction* CPU::Decode (TwoByte HexInstruction)
         case 0x06:
             {
                 Byte regR = (HexInstruction & 0x0F00) >> 8;
-                Byte regS = HexInstruction & 0x00F0;
+                Byte regS = (HexInstruction & 0x00F0) >> 4;
                 Byte regT = HexInstruction & 0x000F;
                 bool IsFloat = false;
                 if (opcode == 0x06) IsFloat = true;
@@ -71,7 +71,7 @@ Instruction* CPU::Decode (TwoByte HexInstruction)
         case 0x09:
             {
                 Byte regR = (HexInstruction & 0x0F00) >> 8;
-                Byte regS = HexInstruction & 0x00F0 >> 4;
+                Byte regS = (HexInstruction & 0x00F0) >> 4;
                 Byte regT = HexInstruction & 0x000F;
                 return new LogicInstruction(opcode,regR,regS,regT,0);
             }
@@ -128,7 +128,7 @@ void CPU::setRegister ( Byte index , long long Value )
 
 void CPU::setPC (Byte address)
 {
-    if (0 <= address && address <= 255) throw out_of_range("Address out of range");
+    if (0 > address && address > 255) throw out_of_range("Address out of range");
     PC = address;
 }
 
@@ -146,6 +146,6 @@ void CPU::reset ()
 {
     PC = 0;
     IR = 0;
-    fill(Registers,Registers+15,0);
+    fill(Registers,Registers+16,0);
     isHalted = false;
 }
