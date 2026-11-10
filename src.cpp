@@ -1,6 +1,4 @@
-#include "Application.h"
-int main ()
-{
-    Application app;
-    app.start();
-}
+#include "Instruction.h"
+#include "Memory.h"
+#include<iostream>
+#include<algorithm>

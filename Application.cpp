@@ -7,18 +7,22 @@
 void Application::start()
 {
     cout
-    << "==========================================\n"
-    << "        Machine Language Simulator        \n"
-    << "==========================================\n"
+    << "=========================================="
+    << "        Machine Language Simulator        "
+    << "=========================================="
     << "\n\n"
     << "Welcome to the Machine Language Simulator!"
-    <<"\nInformation:\n"
+    << "\n ***    PRESS ENTER TO CONTINUE    ***     \n "
+    <<"\nInformation:\n "
     <<"* CPU does 12 Instruction with op-code with the operand appended\n"
-    <<"* The main memory (RAM) consists of 256 cells indexed from 00 to FF storing up to 1 byte—unsigned (0 - 255)\n"
-    <<"* Register system consists of 16 registers indexed from 0 to F each storing up to 1 byte—unsigned (0 - 255)\n"
-    <<"* Overflow in integer addition results in ignoring the overflowed bits, but results in an error for adding floats\n"
+    <<"* The main memory (RAM) consists of 256 cells indexed from 00 to FF storing up to 1 byte—unsigned (0 - 255)"
+    <<"* Register system consists of 16 registers indexed from 0 to F each storing up to 1 byte—unsigned (0 - 255)"
+    <<"* Overflow in integer addition results in ignoring the overflowed bits, but results in an error for adding floats"
     <<"* The floating point system here follows IEEE 754 style\n";
-    runMenu();
+    string start;
+    cin >> start;
+    if (!start.empty()) runMenu();
+
 }
 
 
@@ -36,7 +40,7 @@ void Application::runMenu()
                 }
             case 2:
                 {
-                    handleExecution(true);
+                    machine.step();
                     break;
                 }
             case 3:
@@ -101,9 +105,7 @@ void Application::runMenu()
                 }
             case 9:
                 {
-                    string path = ui.promptFilePath();
-                    Byte address = ui.promptStartAddress();
-                    loadProgramFromFilePath(path , address);
+                    loadProgramFromFilePath(ui.promptFilePath(),ui.promptStartAddress());
                     break;
                 }
             default: throw invalid_argument("Invalid choice");
@@ -120,9 +122,9 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
     }
     else
     {
-        cout<<"Loading program from file '"<<path<<"' to address '"<<ui.FormatHex8(address)<<"'\n";
+        cout<<"Loading program from file "<<path<<"to address"<<static_cast<int>(address)<<"\n";
     }
-    Byte start_address = address;
+
 
     string line;
     ifstream file;
@@ -145,7 +147,7 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
         for (char element : hexadecimal)
         {
             element = toupper(element);
-            if ( ('0' > element || element > '9') && ('A' > element || 'F' < element)) throw invalid_argument("Invalid");
+            if ( ('0' > element || element > '9') && ('A' > element || 'F' < element)) throw invalid_argument("Invalid Hexadecimal Value");
         }
 
         for (int i = 0; i < hexadecimal.length(); i++)
@@ -174,49 +176,5 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
             }
         }
     }
-    machine.getCPU().setPC(start_address);
     return true;
-}
-
-void Application::handleExecution(bool StepByStep)
-{
-    if(machine.getCPU().Halted())
-    {
-                
-        //this function hasn't been made yet
-        ui.DisplayMachineState(machine);
-
-        return ;
-    }
-
-    if (!StepByStep)
-    {
-        cout<<"Running program to completion...\n";
-        machine.run();
-        ui.DisplayMachineState(machine);
-        cout<<"program finished executing.\n";
-    }
-
-    else
-    {
-                
-        cout<<"step by step mode...\n";
-                
-        bool isRunning=true;
-        int stepCount=1;
-
-        while(isRunning){
-
-            isRunning=machine.step();
-
-            ui.DisplayMachineState(machine);
-
-            if (isRunning) {
-                    ui.WaitForEnter("Press Enter to execute the next instruction...");
-            }
-            stepCount++;
-        }
-
-            cout << "\nProgram halted after " << stepCount - 1 << " steps.\n";
-    }
 }
