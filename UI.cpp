@@ -11,21 +11,21 @@ int UI::DisplayMenu()
     <<"        Menu          \n"
     <<"======================\n"
 
-    << "1. Start Machine—RUN\n"
-    << "2. Start Machine—STEP\n"
+    << "1. Start Machine | RUN\n"
+    << "2. Start Machine | STEP\n"
     << "3. Reset Machine\n"
     << "4. Reset Memory Only\n"
     << "5. Reset CPU Only\n"
     << "6. Overwrite a Register\n"
     << "7. Overwrite a Memory cell\n"
-    << "8. Display Machine State"
+    << "8. Display Machine State\n"
     << "9. Load program file\n"
     << "0. Exit\n"
     << "Enter your Choice: ";
     int Choice ;
     cin >> Choice;
     cout<<'\n';
-    if (Choice < 0 || Choice > 4) throw invalid_argument("Invalid Choice");
+    if (Choice < 0 || Choice > 9) throw invalid_argument("Invalid Choice");
     return Choice;
 }
 
@@ -35,22 +35,22 @@ void UI::DisplayMachineState(Machine& machine)
     Memory& memory = machine.getMemory();
     cout << endl << "MEMORY : 256 CELLS " << endl << endl ;
 
-    cout << "===|================================================================================|" << endl ;
-    cout << "X/Y|  0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F  |" << endl ;
-    cout << "===|================================================================================|" << endl ;
+    cout << "===|================================================================================================|" << endl ;
+    cout << "X/Y|  0     1     2     3     4     5     6     7     8     9     A     B     C     D     E     F   |" << endl ;
+    cout << "===|================================================================================================|" << endl ;
     for (int i = 0 ; i <= 240 ; i+=16)
     {
         char address = i/16; // Each 16 is a row
         if (i/16 < 10) address += + 48; // This gets i/16 to be represented in ASCII with the same symbol as numbers (e.g. 1 --> '1')
         else address += 55; // To make it A, B, C as A is 65 & i/16 being >=10 leaves 55 to reach A
-        cout << address << "|";
+        cout << address << "  |";
 
         for (int k = 0 ; k <= 15 ; k++) cout<<"  "<<FormatHex8(memory.read(i+k))<<"  ";
         cout << "|" << '\n' ;
     }
-    cout << "===|================================================================================" << '\n';
+    cout << "===|================================================================================================|" << '\n';
+    cout << "Screen: "<< memory.read(255) << endl ;
     cout << "\n\n\n";
-
 
     cout << "REGISTERS: 16 CELLS\n\n";
     cout << "===============================================================================" << '\n' ;
@@ -100,18 +100,31 @@ Byte UI::promptStartAddress ()
     return address;
 }
 
+void UI::WaitForEnter(string prompt){
+    cout<<prompt;
 
-string UI::FormatHex8 ( Byte Val )
-{
-    stringstream hexadecimal; // This allows reading, writing from & into the string + allows using hex which is used to indicate that writing will be as hexadecimal
-    hexadecimal << hex << static_cast<int>(Val); // Since "Byte Val" is "uint8_t Val" which is "unsigned char Val" casting is needed to convert Val to its numerical value before writing
-    return hexadecimal.str();
+    cin.ignore(numeric_limits<streamsize>::max(),'\n');//clear out any leftover characters in the input buffer
+
+    cin.get();//wait for the user to press enter
 }
 
-string UI::FormatHex16 ( TwoByte Val )
+string UI::FormatHex8(Byte value){
+
+    stringstream ss;
+
+    ss<<uppercase<<hex<<setw(2)<<setfill('0')<<(int)value;
+
+    return ss.str();
+}
+
+
+string UI::FormatHex16(TwoByte value)
 {
-    stringstream hexadecimal;
-    hexadecimal << hex << static_cast<int>(Val);
-    return hexadecimal.str();
+
+    stringstream ss;
+
+    ss<<uppercase<<hex<<setw(4)<<setfill('0')<<(int)value;
+
+    return ss.str();
 }
 
