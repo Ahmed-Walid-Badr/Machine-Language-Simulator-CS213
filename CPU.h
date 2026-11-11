@@ -11,7 +11,7 @@ class CPU
     Byte PC = 0;
     TwoByte IR = 0;
     Byte Registers[ 16 ] = {} ;
-    bool isHalted = false ;
+    bool isHalted = true;
     ALU alu;
 
 

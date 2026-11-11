@@ -38,6 +38,8 @@ void LogicInstruction::execute(Machine& machine)
         case 0x0A:
             {
                 CPU& cpu = machine.getCPU();
+                Byte result = cpu.getALU().Rotate_Right(cpu.getRegister(regR), value);
+                cpu.setRegister(regR, result);
                 break;
             }
         default:;

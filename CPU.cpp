@@ -26,11 +26,15 @@ bool CPU::step (Machine& machine){
 
 void CPU::Fetch ( Memory & memory )
 {
+    if (PC != 255)
+    {
     TwoByte High = memory.read ( PC ) ;
     TwoByte Low = memory.read ( PC + 1 ) ;
-
     IR = ( High << 8 ) | Low ;
     PC = min(PC + 2, 255) ;
+    }
+    else throw out_of_range("End of Memory reached, cannot fetch instruction");
+    
 }
 
 Instruction* CPU::Decode (TwoByte HexInstruction)
@@ -49,7 +53,7 @@ Instruction* CPU::Decode (TwoByte HexInstruction)
 
         case 0x04:
             {
-                if ((HexInstruction & 0x0F00) >> 8 != 0) throw invalid_argument("Invalid Operand");
+                if ((HexInstruction & 0x0F00) != 0) throw invalid_argument("Invalid Operand");
                 Byte regR = (HexInstruction & 0x00F0) >> 4;
                 Byte regS = HexInstruction & 0x000F;
                 return new DataTransfer (opcode, regR, regS, 0);
@@ -147,5 +151,5 @@ void CPU::reset ()
     PC = 0;
     IR = 0;
     fill(Registers,Registers+16,0);
-    isHalted = false;
+    isHalted = true;
 }

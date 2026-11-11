@@ -12,12 +12,18 @@ void Application::start()
     << "==========================================\n"
     << "\n\n"
     << "Welcome to the Machine Language Simulator!"
-    <<"\nInformation:\n"
-    <<"* CPU does 12 Instruction with op-code with the operand appended\n"
-    <<"* The main memory (RAM) consists of 256 cells indexed from 00 to FF storing up to 1 byte—unsigned (0 - 255)\n"
-    <<"* Register system consists of 16 registers indexed from 0 to F each storing up to 1 byte—unsigned (0 - 255)\n"
-    <<"* Overflow in integer addition results in ignoring the overflowed bits, but results in an error for adding floats\n"
-    <<"* The floating point system here follows IEEE 754 style\n";
+    <<"\nGeneral Information:\n"
+    <<"* The Machine Language Simulator is designed to simulate a simple CPU architecture and its interaction with memory and registers.\n"
+    <<"* The simulator supports loading programs from text files, executing them step by step or to completion, and allows for manual manipulation of memory and registers.\n"
+    <<"\nMachine Specs:\n"
+    <<"* CPU does 12 Instruction with op-code with the operand appended.\n"
+    <<"* The main memory (RAM) consists of 256 cells indexed from 00 to FF storing up to 1 byte—unsigned (0 - 255).\n"
+    <<"* Register system consists of 16 registers indexed from 0 to F each storing up to 1 byte—unsigned (0 - 255).\n"
+    <<"\nHardware Information:\n"
+    <<"* The floating point system here follows IEEE 754 style.\n"
+    <<"* Overflow in integer addition results in ignoring the overflowed bits, but results in an error for adding floats.\n"
+    <<"* The CPU won't differentiate between instructions & their corresponding values,\n  so the user must ensure the CPU fetches each as intended by keeping non-executable values away from the program counter.\n\n\n";
+
     runMenu();
 }
 
@@ -31,11 +37,13 @@ void Application::runMenu()
         {
             case 1:
                 {
-                    machine.run();
+                    machine.getCPU().setHalted(false);
+                    handleExecution(false);
                     break;
                 }
             case 2:
                 {
+                    machine.getCPU().setHalted(false);
                     handleExecution(true);
                     break;
                 }
@@ -62,7 +70,7 @@ void Application::runMenu()
                     cout<<'\n';
 
                     unsigned long address = stoul(hexadecimal,nullptr,16);
-                    if (address > 15) throw out_of_range("Address out of range");
+                    if (address > 15) throw invalid_argument("Value out of range");
 
                     cout <<"Enter Value to store in hexadecimal: ";
                     cin>>hexadecimal;
@@ -72,11 +80,12 @@ void Application::runMenu()
                     if (value > 255) throw invalid_argument("Value out of range");
 
                     machine.getCPU().setRegister(address,value);
+                    cout << "Value '" << ui.FormatHex8(value) << "' stored in register '" << ui.FormatHex8(address) << "'\n";
                     break;
                 }
             case 7:
                 {
-                    cout<<"Enter memory address in hexadecimal (e.g. B5)";
+                    cout<<"Enter memory address in hexadecimal (e.g. B5): ";
                     string hexadecimal;
                     cin>>hexadecimal;
                     cout<<'\n';
@@ -92,6 +101,7 @@ void Application::runMenu()
                     if (value > 255) throw invalid_argument("Value out of range");
 
                     machine.getMemory().write(address,value);
+                    cout << "Value '" << ui.FormatHex8(value) << "' stored in memory address '" << ui.FormatHex8(address) << "'\n\n";
                     break;
                 }
             case 8:
@@ -120,7 +130,7 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
     }
     else
     {
-        cout<<"Loading program from file '"<<path<<"' to address '"<<ui.FormatHex8(address)<<"'\n";
+        cout<<"Loading program from file '"<<path<<"' to address '"<<ui.FormatHex8(address)<<"'\n\n";
     }
     Byte start_address = address;
 
@@ -165,42 +175,38 @@ bool Application::loadProgramFromFilePath(string path, Byte address)
                 machine.getMemory().write(address, Digit);
                 if (address >= 255)
                 {
-                    cout<<"Memory Full\n";
+                    cout<<"Memory Full!\nParts of the program will be truncated\n";
                     return true;
                 }
                 address++;
-
-
             }
         }
     }
     machine.getCPU().setPC(start_address);
+    cout <<"Program Loaded Successfully!\n\n";
     return true;
 }
 
 void Application::handleExecution(bool StepByStep)
 {
     if(machine.getCPU().Halted())
-    {
-                
-        //this function hasn't been made yet
+    {   
         ui.DisplayMachineState(machine);
-
         return ;
     }
 
     if (!StepByStep)
     {
-        cout<<"Running program to completion...\n";
+        cout<<"Running program to completion...\n\n";
         machine.run();
         ui.DisplayMachineState(machine);
-        cout<<"program finished executing.\n";
+        cout<<"\nProgram finished executing!\n";
     }
 
     else
     {
                 
-        cout<<"step by step mode...\n";
+        cout<<"step-by-step mode...\n\n";
                 
         bool isRunning=true;
         int stepCount=1;

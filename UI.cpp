@@ -49,7 +49,9 @@ void UI::DisplayMachineState(Machine& machine)
         cout << "|" << '\n' ;
     }
     cout << "===|================================================================================================|" << '\n';
-    cout << "Screen: "<< memory.read(255) << endl ;
+    cout << "        #===#\n";
+    cout << "Screen: | "<< memory.read(255) << " | \n"; ;
+    cout << "        #===#\n";
     cout << "\n\n\n";
 
     cout << "REGISTERS: 16 CELLS\n\n";
@@ -61,12 +63,13 @@ void UI::DisplayMachineState(Machine& machine)
          << "==============================================================================="
          <<"\n\n\n\n" ;
 
-
-    cout << "CPU\n\n";
+    cout << "====================\n"
+         << "      CPU STATE     \n"
+         << "====================\n\n" ;
 
     cout << "Program Counter : "<< FormatHex8(cpu.getPC()) << endl ;
     cout << "Instruction Register : "<< FormatHex16(cpu.getIR()) << endl ;
-    cout << "Is Halted : "<< cpu.Halted() << endl ;
+    cout << "Is Halted : "<<boolalpha<< cpu.Halted() << endl ;
 
 }
 
@@ -76,6 +79,7 @@ string UI::promptFilePath ()
     string filepath;
     cin>>filepath;
     cout<<'\n';
+
     fstream file;
     file.open(filepath);
     if (!file.is_open()) throw invalid_argument("Unable to open file or wrong file path");
@@ -84,9 +88,10 @@ string UI::promptFilePath ()
 
 Byte UI::promptStartAddress ()
 {
-    cout<<"Enter an even starting hexadecimal address in memory: \n";
+    cout<<"Enter an even starting hexadecimal address in memory: ";
     string prompt;
     cin>>prompt;
+    cout << '\n';
 
     for (char element : prompt)
     {
@@ -103,9 +108,9 @@ Byte UI::promptStartAddress ()
 void UI::WaitForEnter(string prompt){
     cout<<prompt;
 
-    cin.ignore(numeric_limits<streamsize>::max(),'\n');//clear out any leftover characters in the input buffer
+    cin.ignore(numeric_limits<streamsize>::max(),'\n'); //clear out any leftover characters in the input buffer
 
-    cin.get();//wait for the user to press enter
+    cin.get(); //wait for the user to press enter
 }
 
 string UI::FormatHex8(Byte value){
