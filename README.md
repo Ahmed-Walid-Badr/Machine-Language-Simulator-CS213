@@ -7,9 +7,9 @@
 
 ### Application
 * **v1.0.0 | XX/9/2026**
-  * **Adding loadProgramFromFilePath Logic**
-  * **Adding RunMenu method**
-  * **Adding Start method**
+  * **Adding loadProgramFromFilePath method Logic**
+  * **Adding RunMenu method Logic**
+  * **Adding Start method Logic**
   **<br><br>**
 
 ### UI
