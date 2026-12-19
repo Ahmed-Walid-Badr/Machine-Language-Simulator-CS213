@@ -5,6 +5,20 @@
 
 ## 🗃️ Log
 
+### Application
+* **v1.0.0 | XX/9/2026**
+  * **Adding loadProgramFromFilePath Logic**
+  * **Adding RunMenu method**
+  * **Adding Start method**
+  **<br><br>**
+
+### UI
+* **v1.0.0 | XX/9/2026**
+  * **Editing the display machine method using for loops"**
+  * **Adding promptFilePath method**
+  * **Adding promptAddress**
+  **<br><br>**
+
 ### Machine
 * **v1.0.0 | 11/9/2026**
   * **Adding Machine attributes "cpu" & "memory"**
