@@ -6,14 +6,14 @@
 ## 🗃️ Log
 
 ### Application
-* **v1.0.0 | XX/9/2026**
+* **v1.0.0 | 11/X/2026**
   * **Adding loadProgramFromFilePath method Logic**
   * **Adding RunMenu method Logic**
   * **Adding Start method Logic**
   **<br><br>**
 
 ### UI
-* **v1.0.0 | XX/9/2026**
+* **v1.0.0 | 11/X/2026**
   * **Editing the display machine method using for loops"**
   * **Adding promptFilePath method**
   * **Adding promptAddress**
